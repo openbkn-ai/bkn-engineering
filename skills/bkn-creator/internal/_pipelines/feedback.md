@@ -15,7 +15,7 @@
 | bkn-anchor | `../_plugins/bkn-anchor/SKILL.md` | **插件** |
 | bkn-distribute | `../_plugins/bkn-distribute/SKILL.md` | **插件** |
 | bkn-test | `../_plugins/bkn-test/SKILL.md` | **插件** |
-| bkn-review | `../bkn-review/SKILL.md` | 核心 |
+| bkn-quality-gate | `../bkn-quality-gate/SKILL.md` | 核心 |
 | bkn-report | `../bkn-report/SKILL.md` | 核心 |
 | bkn-openbkn | `../bkn-openbkn/SKILL.md` | 核心 | OpenBKN CLI 操作（内化） |
 | 公约 | `../_shared/contract.md` | — |
@@ -227,7 +227,7 @@ patrol_result:
 | 步骤 | 读取 | 说明 |
 |------|------|------|
 | 生成测试集 | `../_plugins/bkn-test/SKILL.md`（model_review 模式） | 覆盖本次修复涉及的对象/规则/绑定 |
-| 评审 | `../bkn-review/SKILL.md` | 质量评分；>= 80 通过 |
+| 评审 | `../bkn-quality-gate/SKILL.md` | 质量评分；>= 80 通过 |
 | 不达标 | 回调对应修复 skill | 最多 2 轮，超出则标记人工介入 |
 
 ---

@@ -1,5 +1,5 @@
 ---
-name: bkn-review
+name: bkn-quality-gate
 description: 网络质量评审、评分与调整分发。闭环关键。
 ---
 

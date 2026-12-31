@@ -14,7 +14,7 @@
 | bkn-backfill | `../bkn-backfill/SKILL.md` | 核心 |
 | bkn-rules | `../_plugins/bkn-rules/SKILL.md` | **插件** |
 | bkn-test | `../_plugins/bkn-test/SKILL.md` | **插件** |
-| bkn-review | `../bkn-review/SKILL.md` | 核心 |
+| bkn-quality-gate | `../bkn-quality-gate/SKILL.md` | 核心 |
 | bkn-distribute | `../_plugins/bkn-distribute/SKILL.md` | **插件** |
 | bkn-report | `../bkn-report/SKILL.md` | 核心 |
 | 公约 | `../_shared/contract.md` | — |
