@@ -1,5 +1,5 @@
 ---
-name: bkn-review
+name: bkn-ontology-review
 description: 用中文评审和优化 OpenBKN 业务本体。适用于知识网络的对象精简、属性消歧、关系核验、指标对账及变更影响分析。用户要求英文报告时优先选用英文版。
 ---
 

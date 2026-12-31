@@ -30,7 +30,7 @@ OpenBKN Engineering 提供用于构建业务知识网络（BKN）的 Agent Skill
 | `bkn-ontology-builder` | 本体建模方案生成与修订 | 业务可评审的本体建模方案、Verifier findings、Final Gate、实现反馈修订说明 | 不创建 `.bkn` 文件，不绑定数据，不发布平台资源 |
 | `bkn-methodology` | BKN 建模方法与评审规则 | 对象、关系、事实、指标、行动、治理边界的判断方法 | 不单独执行项目流程 |
 | `bkn-creator` | BKN 生命周期编排 | BKN 创建、抽取、更新、复制、校验、绑定、报告、反馈巡检、交付归档 | 不用于纯数据语义查询 |
-| `bkn-review`（中文）、`bkn-review-en`（英文） | 评审已有本体 | 语义歧义、关系及指标核验结果、按优先级排序的整改清单与验收条件 | 默认只读，数据核验取决于权限 |
+| `bkn-ontology-review`（中文）、`bkn-ontology-review-en`（英文） | 评审已有本体 | 语义歧义、关系及指标核验结果、按优先级排序的整改清单与验收条件 | 默认只读，数据核验取决于权限 |
 
 ## 推荐工作流
 
@@ -76,7 +76,7 @@ OpenBKN Engineering 提供用于构建业务知识网络（BKN）的 Agent Skill
 
 ### 5. 评审已有本体
 
-使用 `$bkn-review` 输出中文报告，或使用 `$bkn-review-en` 输出英文报告。两版均可独立安装。只有模型定义时，评审会列出待验证的数据风险和验收条件。
+使用 `$bkn-ontology-review` 输出中文报告，或使用 `$bkn-ontology-review-en` 输出英文报告。两版均可独立安装。只有模型定义时，评审会列出待验证的数据风险和验收条件。
 
 安装时请选择 `skills/` 下的顶层目录。`skills/bkn-creator/internal/bkn-review/` 是 Creator 内部的测试评分与任务分发模块。
 
@@ -89,8 +89,8 @@ npx skills add https://github.com/openbkn-ai/bkn-engineering --skill bkn-require
 npx skills add https://github.com/openbkn-ai/bkn-engineering --skill bkn-ontology-builder
 npx skills add https://github.com/openbkn-ai/bkn-engineering --skill bkn-methodology
 npx skills add https://github.com/openbkn-ai/bkn-engineering --skill bkn-creator
-npx skills add https://github.com/openbkn-ai/bkn-engineering --skill bkn-review
-npx skills add https://github.com/openbkn-ai/bkn-engineering --skill bkn-review-en
+npx skills add https://github.com/openbkn-ai/bkn-engineering --skill bkn-ontology-review
+npx skills add https://github.com/openbkn-ai/bkn-engineering --skill bkn-ontology-review-en
 ```
 
 安装完成后，重启你的 Agent 会话，让 Skill 列表刷新。
@@ -124,9 +124,9 @@ bkn-engineering/
     bkn-methodology/
       SKILL.md
       references/
-    bkn-review/
+    bkn-ontology-review/
       SKILL.md
-    bkn-review-en/
+    bkn-ontology-review-en/
       SKILL.md
     bkn-creator/
       SKILL.md

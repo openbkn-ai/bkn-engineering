@@ -30,7 +30,7 @@ This repository publishes six top-level skills.
 | `bkn-ontology-builder` | Ontology modeling scheme generation and refinement | Business-reviewable ontology modeling schemes, verifier findings, final gate reports, implementation-feedback revisions | Does not create `.bkn` files, bind data, or publish platform resources |
 | `bkn-methodology` | Shared BKN modeling method and review rules | Object / relation / fact / metric / action / governance boundary guidance | Does not run project workflows by itself |
 | `bkn-creator` | BKN lifecycle orchestration | BKN creation, extraction, update, copy, validation, binding, reports, feedback review, delivery archive | Not for pure semantic data query |
-| `bkn-review-en` (English), `bkn-review` (Chinese) | Review an existing ontology | Semantic findings, relationship and metric checks, prioritized fixes and acceptance criteria | Read-only by default, data checks depend on access |
+| `bkn-ontology-review-en` (English), `bkn-ontology-review` (Chinese) | Review an existing ontology | Semantic findings, relationship and metric checks, prioritized fixes and acceptance criteria | Read-only by default, data checks depend on access |
 
 ## Recommended Workflow
 
@@ -76,7 +76,7 @@ Use $bkn-creator to create a BKN from this ontology modeling scheme. Show the ro
 
 ### 5. Review an Existing Ontology
 
-Use `$bkn-review-en` for an English report or `$bkn-review` for a Chinese report. Either edition works independently. With schema-only access, the review identifies data risks to verify and gives acceptance criteria.
+Use `$bkn-ontology-review-en` for an English report or `$bkn-ontology-review` for a Chinese report. Either edition works independently. With schema-only access, the review identifies data risks to verify and gives acceptance criteria.
 
 Choose the top-level directory under `skills/`. The separate `skills/bkn-creator/internal/bkn-review/` module scores test results and routes follow-up work within Creator.
 
@@ -89,8 +89,8 @@ npx skills add https://github.com/openbkn-ai/bkn-engineering --skill bkn-require
 npx skills add https://github.com/openbkn-ai/bkn-engineering --skill bkn-ontology-builder
 npx skills add https://github.com/openbkn-ai/bkn-engineering --skill bkn-methodology
 npx skills add https://github.com/openbkn-ai/bkn-engineering --skill bkn-creator
-npx skills add https://github.com/openbkn-ai/bkn-engineering --skill bkn-review
-npx skills add https://github.com/openbkn-ai/bkn-engineering --skill bkn-review-en
+npx skills add https://github.com/openbkn-ai/bkn-engineering --skill bkn-ontology-review
+npx skills add https://github.com/openbkn-ai/bkn-engineering --skill bkn-ontology-review-en
 ```
 
 Restart your agent session after installation so the skill list refreshes.
@@ -124,9 +124,9 @@ bkn-engineering/
     bkn-methodology/
       SKILL.md
       references/
-    bkn-review/
+    bkn-ontology-review/
       SKILL.md
-    bkn-review-en/
+    bkn-ontology-review-en/
       SKILL.md
     bkn-creator/
       SKILL.md

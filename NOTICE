@@ -10,7 +10,7 @@ OpenBKN Engineering publishes six top-level skills:
 - bkn-ontology-builder
 - bkn-methodology
 - bkn-creator
-- bkn-review
-- bkn-review-en
+- bkn-ontology-review
+- bkn-ontology-review-en
 
 Platform operations are provided by the separate @openbkn/bkn-sdk package.
