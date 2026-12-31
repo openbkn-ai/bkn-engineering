@@ -37,7 +37,7 @@ description: 属性到字段映射 + 覆盖率计算 + 完备性放行。
    - `blocked_count = 0 AND coverage >= 80%` → `mapping_quality: partial`（有豁免项）
    - `blocked_count > 0 OR coverage < 80%` → `mapping_quality: needs_work`
 
-   `mapping_quality` 作为评分输入传给 `bkn-review`，不单独阻断 pipeline。Pipeline 放行权由 `bkn-review` 的综合评分决定。
+   `mapping_quality` 作为评分输入传给 `bkn-quality-gate`，不单独阻断 pipeline。Pipeline 放行权由 `bkn-quality-gate` 的综合评分决定。
 
 `mapping_quality` 非 `full` 时提供互斥策略：
 - **A（BKN 优先）**：补映射后重跑

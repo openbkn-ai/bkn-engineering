@@ -32,7 +32,7 @@ description: 从 PRD/对话/建模中提取业务规则，生成可复用的业�
 - `network_context`：网络名称、领域
 - `conversation_context`（可选）：建模对话中的补充知识
 - `binding_rules`（可选）：绑定过程中发现的映射规则
-- `review_adjustment_plan`（可选，`incremental` 模式）：`bkn-review` 输出的 `adjustment_plan`（包含规则缺失的诊断和修复建议）
+- `review_adjustment_plan`（可选，`incremental` 模式）：`bkn-quality-gate` 输出的 `adjustment_plan`（包含规则缺失的诊断和修复建议）
 
 ## 规则来源与优先级
 

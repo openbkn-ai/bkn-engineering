@@ -8,7 +8,7 @@
 |-------|-------------------|------|
 | bkn-env | `../bkn-env/SKILL.md` | 核心 |
 | bkn-test | `../_plugins/bkn-test/SKILL.md` | **插件** |
-| bkn-review | `../bkn-review/SKILL.md` | 核心 |
+| bkn-quality-gate | `../bkn-quality-gate/SKILL.md` | 核心 |
 | bkn-doctor | `../bkn-doctor/SKILL.md` | 核心 |
 | bkn-report | `../bkn-report/SKILL.md` | 核心 |
 | bkn-openbkn | `../bkn-openbkn/SKILL.md` | 核心 | OpenBKN CLI 操作（内化） |
@@ -33,7 +33,7 @@
   ↓
 阶段五：静态检查（bkn-test schema_review，插件可跳过）
   ↓
-阶段六：质量评审（bkn-review）
+阶段六：质量评审（bkn-quality-gate）
   ↓
 阶段七：诊断分析（基于检查结果分析根因）
   ↓
@@ -218,17 +218,17 @@ static_check:
 
 | 步骤 | 读取 | 说明 |
 |------|------|------|
-| 执行评审 | `../bkn-review/SKILL.md` | 基于检查结果计算质量评分 |
+| 执行评审 | `../bkn-quality-gate/SKILL.md` | 基于检查结果计算质量评分 |
 | 评分记录 | pipeline 执行 | 写入 `pipeline_state.yaml` |
 
-`bkn-review` 输入来源：
+`bkn-quality-gate` 输入来源：
 - 阶段三门禁检查结果
 - 阶段四预检结果
 - 阶段五静态检查结果（如有）
 
-### bkn-review 降级评分
+### bkn-quality-gate 降级评分
 
-当 `plugin_availability` 不可用时，bkn-review 自动降级：
+当 `plugin_availability` 不可用时，bkn-quality-gate 自动降级：
 - `test == unavailable` → 测试通过率维度 N/A
 - `rules == unavailable` → 规则覆盖率维度降级
 
@@ -237,7 +237,7 @@ static_check:
 
 ### 输出
 
-直接使用 `bkn-review` 的标准输出格式：
+直接使用 `bkn-quality-gate` 的标准输出格式：
 
 ```yaml
 quality_score: 0

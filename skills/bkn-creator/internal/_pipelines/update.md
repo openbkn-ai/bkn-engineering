@@ -16,7 +16,7 @@
 | bkn-map | `../bkn-map/SKILL.md` | 核心 |
 | bkn-backfill | `../bkn-backfill/SKILL.md` | 核心 |
 | bkn-test | `../_plugins/bkn-test/SKILL.md` | **插件** |
-| bkn-review | `../bkn-review/SKILL.md` | 核心 |
+| bkn-quality-gate | `../bkn-quality-gate/SKILL.md` | 核心 |
 | bkn-report | `../bkn-report/SKILL.md` | 核心 |
 | bkn-openbkn | `../bkn-openbkn/SKILL.md` | 核心 | OpenBKN CLI 操作（内化） |
 | bkn-archive | `../bkn-archive/SKILL.md` | 核心 | 全局归档协议（内化） |
@@ -30,7 +30,7 @@
 ```
 bkn-openbkn(读取) → [bkn-doctor] → bkn-draft(patch) → [bkn-rules(incremental) → bkn-anchor → bkn-distribute]（插件，可跳过）
   → [bkn-bind → bkn-relation-bind → bkn-map → bkn-backfill]
-  → [bkn-test → bkn-review]（test 插件，可跳过）→ 门禁自检 → 预检修复循环 → 推送(bkn-openbkn) → 回读 → [bkn-rules(incremental)]（插件，可跳过）→ bkn-report
+  → [bkn-test → bkn-quality-gate]（test 插件，可跳过）→ 门禁自检 → 预检修复循环 → 推送(bkn-openbkn) → 回读 → [bkn-rules(incremental)]（插件，可跳过）→ bkn-report
 ```
 
 > `[]` 标记的为插件阶段，`plugin_availability` 检测不可用时自动跳过。
@@ -88,7 +88,7 @@ bkn-openbkn(读取) → [bkn-doctor] → bkn-draft(patch) → [bkn-rules(increme
 
 | plugin_availability.test | 执行路径 |
 |--------------------------|---------|
-| `available` | `../_plugins/bkn-test/SKILL.md`（model_review 模式）→ `../bkn-review/SKILL.md`（含循环） |
+| `available` | `../_plugins/bkn-test/SKILL.md`（model_review 模式）→ `../bkn-quality-gate/SKILL.md`（含循环） |
 | `unavailable` | 跳过本阶段，在 `pipeline_state.yaml.completed_stages` 记录 `stage7_review: skipped(plugin_unavailable)`，直接进入推送门禁 |
 
 ---

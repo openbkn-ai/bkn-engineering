@@ -1,5 +1,5 @@
 ---
-name: bkn-ontology-review-en
+name: bkn-review-en
 description: Review and optimize OpenBKN business ontologies in English. Use for model simplification, semantic ambiguity, relationship validation, metric reconciliation, and change impact analysis. Prefer the Chinese edition for reports requested in Chinese.
 ---
 

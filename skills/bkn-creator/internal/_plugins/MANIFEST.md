@@ -6,8 +6,8 @@
 
 | 插件 | 功能 | 依赖关系 | 开源版降级行为 |
 |------|------|---------|---------------|
-| `bkn-rules` | 从 PRD/对话/建模提取业务规则，生成可复用的 Skill 文件 | 被 bkn-anchor、bkn-distribute、bkn-test(L3验证)、bkn-review(评分)依赖 | 阶段五跳过 → 无 Skill 文件 → 评分降级 → L3无法验证 |
-| `bkn-test` | 生成测试集与验证用例（model_review / rules_verification / qa_verify 三模式） | 被 bkn-review(评分)、create/update/feedback pipeline依赖 | 阶段六/八跳过 → 评分降级 → 无 qa_verify |
+| `bkn-rules` | 从 PRD/对话/建模提取业务规则，生成可复用的 Skill 文件 | 被 bkn-anchor、bkn-distribute、bkn-test(L3验证)、bkn-quality-gate(评分)依赖 | 阶段五跳过 → 无 Skill 文件 → 评分降级 → L3无法验证 |
+| `bkn-test` | 生成测试集与验证用例（model_review / rules_verification / qa_verify 三模式） | 被 bkn-quality-gate(评分)、create/update/feedback pipeline依赖 | 阶段六/八跳过 → 评分降级 → 无 qa_verify |
 | `bkn-anchor` | 将业务规则 Skill 锚定为 BKN 网络中的孤悬对象类 | 依赖 bkn-rules 输出 | 随 bkn-rules 一起跳过 |
 | `bkn-distribute` | 将业务规则 Skill 分发到多个 AI 平台本地目录 | 依赖 bkn-rules 输出 | 随 bkn-rules 一起跳过 |
 

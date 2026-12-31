@@ -18,7 +18,7 @@
 | bkn-map | `../bkn-map/SKILL.md` | 核心 |
 | bkn-backfill | `../bkn-backfill/SKILL.md` | 核心 |
 | bkn-test | `../_plugins/bkn-test/SKILL.md` | **插件** |
-| bkn-review | `../bkn-review/SKILL.md` | 核心 |
+| bkn-quality-gate | `../bkn-quality-gate/SKILL.md` | 核心 |
 | bkn-rules | `../_plugins/bkn-rules/SKILL.md` | **插件** |
 | bkn-anchor | `../_plugins/bkn-anchor/SKILL.md` | **插件** |
 | bkn-distribute | `../_plugins/bkn-distribute/SKILL.md` | **插件** |
@@ -40,7 +40,7 @@ bkn-domain → bkn-extract → [bkn-doctor] → bkn-draft → bkn-env
   → bkn-map（local 跳过，属性名对齐+回灌，关系 Resource Property 映射）
   → bkn-backfill（local 跳过，级联修正关系/动作属性引用 + 关系类回填 + 写入前预检）
   → [bkn-rules(full) → bkn-anchor → bkn-distribute]（插件，可跳过）
-  → [bkn-test(schema_review) → bkn-review]（静态检查，可跳过）
+  → [bkn-test(schema_review) → bkn-quality-gate]（静态检查，可跳过）
        ↑                                │
        └──── 不达标（调整→重查）───────┘
                     │
@@ -168,7 +168,7 @@ bkn-domain → bkn-extract → [bkn-doctor] → bkn-draft → bkn-env
 | `available` | 读取 `../_plugins/bkn-rules/SKILL.md` → 执行完整流程 |
 | `unavailable` | 跳过本阶段，在 `pipeline_state.yaml.completed_stages` 记录 `stage7_rules: skipped(plugin_unavailable)`，继续进入阶段八 |
 
-> 插件不可用时，后续阶段八的 `schema_review` 将无 Skill 文件可用，bkn-review 评分规则覆盖率维度降级。
+> 插件不可用时，后续阶段八的 `schema_review` 将无 Skill 文件可用，bkn-quality-gate 评分规则覆盖率维度降级。
 
 ---
 
@@ -237,10 +237,10 @@ bkn-anchor 完成后，委托 `bkn-distribute` 将业务规则 Skill 安装到�
 
 | plugin_availability.test | 执行路径 |
 |--------------------------|---------|
-| `available` | 读取 `../_plugins/bkn-test/SKILL.md` → 执行 `schema_review` 模式（静态检查）+ bkn-review |
+| `available` | 读取 `../_plugins/bkn-test/SKILL.md` → 执行 `schema_review` 模式（静态检查）+ bkn-quality-gate |
 | `unavailable` | 跳过本阶段，在 `pipeline_state.yaml.completed_stages` 记录 `stage6_review: skipped(plugin_unavailable)`，直接进入推送门禁（阶段七） |
 
-> 插件不可用时，推送前无静态检查，bkn-review 评分测试通过率维度降级为 N/A。
+> 插件不可用时，推送前无静态检查，bkn-quality-gate 评分测试通过率维度降级为 N/A。
 
 **重要**：此阶段为**推送前检查**，不依赖真实数据。包含两部分：
 - 静态检查（schema_review）：验证 `.bkn` 文件的结构完整性、业务规则存在性、绑定关系完整性
@@ -255,9 +255,9 @@ bkn-anchor 完成后，委托 `bkn-distribute` 将业务规则 Skill 安装到�
 |------|------|------|
 | 静态检查 | `../_plugins/bkn-test/SKILL.md`（`schema_review` 模式） | 结构 + 规则存在性 + 绑定完整性 + 风险定义检查 |
 | BLOCKED 处理 | （pipeline 判定） | 若数量/复杂度 BLOCKED → 要求重新生成测试集 |
-| 评审 | `../bkn-review/SKILL.md` | 质量评分 + 调整分发（规则覆盖率包含 Skill 文件质量子项，见降级说明） |
+| 评审 | `../bkn-quality-gate/SKILL.md` | 质量评分 + 调整分发（规则覆盖率包含 Skill 文件质量子项，见降级说明） |
 | 达标? | pipeline 判定 | >= 80 通过；< 80 进入调整 |
-| 调整 | 按 bkn-review 建议回调对应 skill | 模型→doctor/extract，绑定→bind/map/backfill，规则→bkn-rules，测试集→bkn-test 重新生成 |
+| 调整 | 按 bkn-quality-gate 建议回调对应 skill | 模型→doctor/extract，绑定→bind/map/backfill，规则→bkn-rules，测试集→bkn-test 重新生成 |
 | 重测 | 回到 bkn-test（基于调整后的模型和规则重新执行 schema_review） | 最多循环 3 轮 |
 | 规则增量更新 | `../_plugins/bkn-rules/SKILL.md`（incremental 模式） | 仅当 `plugin_availability.rules == available` 时执行；基于最终网络结构更新业务规则 Skill |
 | 规则语义检查 | `../_plugins/bkn-test/SKILL.md`（`rules_verification` 模式） | 仅当 `plugin_availability.rules == available` 时执行；在规则增量更新后执行，验证最终规则的语义质量 |
@@ -276,9 +276,9 @@ bkn-test 的 schema_review 模式有数量硬约束。若生成后自检不达�
 
 ### 调整路径
 
-bkn-review 评分 < 80 时，按发现的具体问题分类回调：
+bkn-quality-gate 评分 < 80 时，按发现的具体问题分类回调：
 
-| bkn-review 发现问题 | 调整目标 | 回调 skill |
+| bkn-quality-gate 发现问题 | 调整目标 | 回调 skill |
 |---------------------|---------|-----------|
 | 对象缺失/关系错误/属性不完整 | 模型结构 | `bkn-doctor` 或 `bkn-extract`（重新提取） |
 | 属性映射不完整/blocked 项多 | 视图绑定 | `bkn-bind` → `bkn-map` → `bkn-backfill` |
@@ -298,7 +298,7 @@ bkn-review 评分 < 80 时，按发现的具体问题分类回调：
 - 选 A → 记录状态到 `pipeline_state.yaml`，继续阶段九
 - 选 B → 暂停 pipeline，用户手动干预后重新进入阶段八
 
-**bkn-review 降级评分逻辑**：
+**bkn-quality-gate 降级评分逻辑**：
 
 当 `plugin_availability.rules == unavailable` 时：
 - 规则覆盖率维度：Skill 文件质量子项权重降为 0，剩余权重等比放大
@@ -319,7 +319,7 @@ bkn-review 评分 < 80 时，按发现的具体问题分类回调：
 6. **`存储位置: local` 的对象**：不参与门禁 1（视图绑定）、门禁 2（Data Source 占位符）检查，但仍需满足门禁 3（Type 合法性）、门禁 5（Display Key 非空）
 7. **关系映射完整性预检**（`_shared/prepush-validation.md`）通过：所有 relation_types 的 Source/Target Property 存在、所有 action_types 的 Parameter Binding 属性存在、Concept Group 成员存在、Network Overview 一致
 8. **静态检查完成**：若阶段八执行，测试集 `quantity_check.overall` 必须为"达标"；若 BLOCKED 但用户已确认"接受现状"，需记录状态到 `pipeline_state.yaml`；**若阶段八跳过（test 插件不可用），此条豁免**
-9. **审查评分记录**：若阶段八执行，bkn-review 评分必须已输出（无论是否达标）；**若阶段八跳过（test 插件不可用），此条豁免**，记录 `stage8_review: skipped(plugin_unavailable)`
+9. **审查评分记录**：若阶段八执行，bkn-quality-gate 评分必须已输出（无论是否达标）；**若阶段八跳过（test 插件不可用），此条豁免**，记录 `stage8_review: skipped(plugin_unavailable)`
 
 ### 9.1 门禁自检
 
