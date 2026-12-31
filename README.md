@@ -22,7 +22,7 @@ The goal is to make Agent work traceable, reviewable, and reusable. Each stage h
 
 ## Skills
 
-This repository publishes four top-level skills.
+This repository publishes six top-level skills.
 
 | Skill | Role | Main outputs | Out of scope |
 |---|---|---|---|
@@ -30,6 +30,7 @@ This repository publishes four top-level skills.
 | `bkn-ontology-builder` | Ontology modeling scheme generation and refinement | Business-reviewable ontology modeling schemes, verifier findings, final gate reports, implementation-feedback revisions | Does not create `.bkn` files, bind data, or publish platform resources |
 | `bkn-methodology` | Shared BKN modeling method and review rules | Object / relation / fact / metric / action / governance boundary guidance | Does not run project workflows by itself |
 | `bkn-creator` | BKN lifecycle orchestration | BKN creation, extraction, update, copy, validation, binding, reports, feedback review, delivery archive | Not for pure semantic data query |
+| `bkn-review-en` (English), `bkn-review` (Chinese) | Review an existing ontology | Semantic findings, relationship and metric checks, prioritized fixes and acceptance criteria | Read-only by default, data checks depend on access |
 
 ## Recommended Workflow
 
@@ -73,6 +74,12 @@ Example:
 Use $bkn-creator to create a BKN from this ontology modeling scheme. Show the route and execution preview first, then wait for confirmation.
 ```
 
+### 5. Review an Existing Ontology
+
+Use `$bkn-review-en` for an English report or `$bkn-review` for a Chinese report. Either edition works independently. With schema-only access, the review identifies data risks to verify and gives acceptance criteria.
+
+Choose the top-level directory under `skills/`. The separate `skills/bkn-creator/internal/bkn-quality-gate/` module scores test results and routes follow-up work within Creator.
+
 ## Install
 
 Install a selected skill with `npx skills`:
@@ -82,6 +89,8 @@ npx skills add https://github.com/openbkn-ai/bkn-engineering --skill bkn-require
 npx skills add https://github.com/openbkn-ai/bkn-engineering --skill bkn-ontology-builder
 npx skills add https://github.com/openbkn-ai/bkn-engineering --skill bkn-methodology
 npx skills add https://github.com/openbkn-ai/bkn-engineering --skill bkn-creator
+npx skills add https://github.com/openbkn-ai/bkn-engineering --skill bkn-review
+npx skills add https://github.com/openbkn-ai/bkn-engineering --skill bkn-review-en
 ```
 
 Restart your agent session after installation so the skill list refreshes.
@@ -115,6 +124,10 @@ bkn-engineering/
     bkn-methodology/
       SKILL.md
       references/
+    bkn-review/
+      SKILL.md
+    bkn-review-en/
+      SKILL.md
     bkn-creator/
       SKILL.md
       internal/
@@ -191,7 +204,7 @@ Do not move original user files. If external source files are used, copy or regi
 ## Development Guidelines
 
 - Keep public docs user-friendly: explain what the project does, when to use each skill, how to install it, and what output to expect.
-- Keep the four skills at the same top-level under `skills/`.
+- Keep all public skills at the same top-level under `skills/`.
 - Keep each skill self-contained for independent installation.
 - Keep platform operations delegated to `@openbkn/bkn-sdk`.
 - Require explicit confirmation before platform write operations.
