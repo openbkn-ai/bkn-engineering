@@ -84,7 +84,7 @@ description: 生成阶段报告或最终归档报告。
 | `{{domain}}` | network_context.domain |
 | `{{timestamp}}` | 当前时间 |
 | `{{trace_id}}` | ARCHIVE_ID |
-| `{{quality_score}}` | bkn-review 评分（未执行写 N/A） |
+| `{{quality_score}}` | bkn-quality-gate 评分（未执行写 N/A） |
 | `{{verdict_class}}` | score >= 80 → pass, >= 60 → warn, < 60 → fail |
 | `{{score_rows}}` | 各维度评分行 `<tr><td>维度</td><td>分数</td><td>权重</td></tr>` |
 | `{{object_count}}` | 对象类数量 |
@@ -114,7 +114,7 @@ description: 生成阶段报告或最终归档报告。
 | `{{prepush_status}}` | prepush_validation.status（pass/fail） |
 | `{{prepush_errors}}` | 预检错误列表 |
 | `{{static_check_status}}` | static_check.status（pass/fail/blocked/skipped） |
-| `{{quality_score}}` | bkn-review 评分 |
+| `{{quality_score}}` | bkn-quality-gate 评分 |
 | `{{verdict_class}}` | score >= 80 → pass, >= 60 → warn, < 60 → fail |
 | `{{score_rows}}` | 各维度评分行 |
 | `{{problem_rows}}` | 问题清单行（按严重度排序） |

@@ -48,7 +48,7 @@ description: 生成测试集与验证用例。三种模式：schema_review / rul
 
 此时：
 - rules_min = 0（不计入 BLOCKED）
-- bkn-review 评分中"规则覆盖率"维度降级（Skill 文件质量子项权重降为 0，剩余权重等比放大）
+- bkn-quality-gate 评分中"规则覆盖率"维度降级（Skill 文件质量子项权重降为 0，剩余权重等比放大）
 - 输出中标注：`rules: skipped(no_skill_file)`
 
 ## 数量硬约束（BLOCKED 机制）

@@ -133,7 +133,7 @@ bkn-engineering/
         bkn-openbkn/
         bkn-relation-bind/
         bkn-report/
-        bkn-review/
+        bkn-quality-gate/
         bkn-skillgen/
         references/
 ```
